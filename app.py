@@ -93,8 +93,13 @@ try:
     model = joblib.load(MODEL_PATH)
     metadata = joblib.load(METADATA_PATH)
 
+    st.success("Model loaded successfully!")
+    st.write("Model Classes:", model.classes_)
+    st.write("Total Features:", len(metadata["feature_columns"]))
+
 except Exception as error:
     st.error(f"Unable to load the model: {error}")
+    st.exception(error)
     st.stop()
 
 feature_columns = metadata["feature_columns"]
